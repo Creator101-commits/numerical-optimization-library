@@ -54,6 +54,8 @@ Objective + gradient   -> GD / Armijo / momentum / Adam / Newton / L-BFGS
 
 ## Run It
 
+Use a C++20 standard library with `std::jthread`. On macOS, use the recent Xcode toolchain from the `macos-26` runner rather than Xcode 16.4.
+
 The native library requires a C++20 compiler. Build and run its checks:
 
 ```sh

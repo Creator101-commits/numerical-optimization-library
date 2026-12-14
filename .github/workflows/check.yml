@@ -8,8 +8,10 @@ permissions:
 jobs:
   check:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        # The default Xcode 16.4 SDK on macos-15 lacks std::jthread.
+        os: [ubuntu-24.04, macos-26]
     runs-on: ${{ matrix.os }}
     env:
       OPENBLAS_NUM_THREADS: '1'
@@ -17,8 +19,8 @@ jobs:
       OMP_NUM_THREADS: '1'
       MPLBACKEND: Agg
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Build, test, and run numerical study
