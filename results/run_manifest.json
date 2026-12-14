@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "tag": "study-06-math",
+  "project": "numerical-optimization-library",
+  "start": "2026-12-13T23:52:31.336047+00:00",
+  "seed": 2718,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "machine": "x86_64",
+  "runtime": "Google Colab CPU",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "cpu": "CPU(s):                                  2\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "blas_threads": 1,
+  "source_files": {
+    "numerical-optimization-library/CMakeLists.txt": "f8a1d8e9e49dec34b856fec3181b6952bf4ebbe838a6ecb731b7757646c5c6fb",
+    "numerical-optimization-library/bindings/python.cpp": "bacf9ce5bb4f33321ae66262380039361911fa2fad652f1e03438fe9071d33f9",
+    "numerical-optimization-library/experiments/advanced.py": "cf0964b821453788bfac5f9efb378b9c265278d1f647bb3b6e8c3a2af49caa64",
+    "numerical-optimization-library/experiments/study.py": "29480e66c67033e01182970378acc063de24f5475cdd543b20abc9d829f4bcd6",
+    "numerical-optimization-library/include/numerical_core/advanced.hpp": "907a678cd7f44ff2be737a9d0954d63dfb22266e0770ff674526fed739879f23",
+    "numerical-optimization-library/include/numerical_core/factorization.hpp": "140c3a446dab1b70e1dd9fbc7f7b738987a3789c160360eac5274dc6c53858f7",
+    "numerical-optimization-library/include/numerical_core/matrix.hpp": "4696678aabc57c815d2e1c98f843dcc9b091610733c81ff7723bbf1cba6b59eb",
+    "numerical-optimization-library/include/numerical_core/optimization.hpp": "4cac316240051050cc69d31494b3c28305de32265fe0faa094c88243751cf0ef",
+    "numerical-optimization-library/include/numerical_core/solvers.hpp": "a6af22b3be4ec19a30742601c5a5f1a2f773dcf572f77853838216361cf22c6c",
+    "numerical-optimization-library/pyproject.toml": "b36f4d941b732a8923d45e8645a5a95cfb8341a2feb894c9b0dbeb8d185246ad",
+    "numerical-optimization-library/src/advanced.cpp": "a589620cafe1af39fc5ba880a2b6c9227b3a526c88653a48db58558326fecf92",
+    "numerical-optimization-library/src/cg.cpp": "0efb41201a7441274de5cfd26fe30478344f2dc31c17505c22bc8bc5dc35fc02",
+    "numerical-optimization-library/src/cholesky.cpp": "4a19b073dc2321fc9b6df782d2629e22dd39885221f0c0ab6dded4d92c2dc471",
+    "numerical-optimization-library/src/lu.cpp": "04959ff2faa83c84a9fdd73ebd9de6762ce31825f66ca7b0154e6641cbda6ff7",
+    "numerical-optimization-library/src/matrix.cpp": "b7e7dcaf0dfb8647a5e5afac9be9687f30b371b47d62aa2f82fefc67eff6a6df",
+    "numerical-optimization-library/src/optimization.cpp": "2cedc30f28699f45a5e1925562be3335db11fd5ba1d72afcea12a5c53f4ab552",
+    "numerical-optimization-library/src/qr.cpp": "22ced02064677e3b404c6b276def3ed9b77db83ba821be23d21afd244b34716a",
+    "numerical-optimization-library/tests/test_core.cpp": "07329733b9403896fa149c2a94fda4f098e6280aa4f71b7ad8e33814ea68623f"
+  },
+  "commit": null,
+  "input_bundle": "5936e421782b8f3522d5388186231f6f2d372fe2e82afe44c21e5b893d445f02",
+  "protocol_sha256": "3a894a50f4a8a2ef8e6c2ee84e6c3f8f75f4b664cd74322b8c3fdb7b68d72f37",
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "-q",
+      "pybind11==2.13.6"
+    ],
+    [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_PYTHON=ON",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-Dpybind11_DIR=/usr/local/lib/python3.13/dist-packages/pybind11/share/cmake/pybind11",
+      "-DPYTHON_EXECUTABLE=/usr/bin/python3"
+    ],
+    [
+      "cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "2"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    [
+      "cmake",
+      "--install",
+      "build",
+      "--prefix",
+      "/content/study-06-math/numerical-optimization-library/prefix"
+    ],
+    [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-deps",
+      "-w",
+      "dist",
+      "."
+    ],
+    [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "--no-deps",
+      "--target",
+      "wheel-install",
+      "/content/study-06-math/numerical-optimization-library/dist/numerical_optimization_library-0.1.0-cp313-cp313-linux_x86_64.whl"
+    ],
+    [
+      "/usr/bin/python3",
+      "-I",
+      "-c",
+      "import sys; sys.path.insert(0,'wheel-install'); import numerical_core as n; assert n.gemm([[2.]],[[3.]]).item()==6"
+    ],
+    [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "san",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie",
+      "-DCMAKE_EXE_LINKER_FLAGS=-no-pie"
+    ],
+    [
+      "cmake",
+      "--build",
+      "san",
+      "--parallel",
+      "2"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "san",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "tsan",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer -fno-pie",
+      "-DCMAKE_EXE_LINKER_FLAGS=-no-pie"
+    ],
+    [
+      "cmake",
+      "--build",
+      "tsan",
+      "--parallel",
+      "2"
+    ],
+    [
+      "ctest",
+      "--test-dir",
+      "tsan",
+      "--output-on-failure",
+      "--no-tests=error"
+    ],
+    [
+      "/usr/bin/python3",
+      "experiments/study.py",
+      "/content/study-06-math/numerical_fixture.json"
+    ],
+    [
+      "/usr/bin/python3",
+      "experiments/advanced.py",
+      "/content/study-06-math/numerical_fixture.json"
+    ],
+    [
+      "aarch64-linux-gnu-g++",
+      "--version"
+    ],
+    [
+      "qemu-aarch64",
+      "--version"
+    ],
+    [
+      "aarch64-linux-gnu-g++",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-Iinclude",
+      "src/advanced.cpp",
+      "src/cg.cpp",
+      "src/cholesky.cpp",
+      "src/lu.cpp",
+      "src/matrix.cpp",
+      "src/optimization.cpp",
+      "src/qr.cpp",
+      "tests/test_core.cpp",
+      "-o",
+      "arm-check"
+    ],
+    [
+      "qemu-aarch64",
+      "-L",
+      "/usr/aarch64-linux-gnu",
+      "./arm-check"
+    ]
+  ],
+  "exit_status": 0,
+  "packages": {
+    "pybind11": "2.13.6",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "networkx": "3.7",
+    "scikit-learn": "1.6.1"
+  },
+  "wheel": {
+    "filename": "numerical_optimization_library-0.1.0-cp313-cp313-linux_x86_64.whl",
+    "sha256": "27e732d13cee9b5003a6b9af2abfa5fa3aca451530e284dce413fc3d8cb2e234"
+  },
+  "compile_commands": [
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -fopt-info-vec-optimized -o CMakeFiles/numerical_core.dir/src/matrix.cpp.o -c /content/study-06-math/numerical-optimization-library/src/matrix.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/matrix.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/matrix.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/lu.cpp.o -c /content/study-06-math/numerical-optimization-library/src/lu.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/lu.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/lu.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/qr.cpp.o -c /content/study-06-math/numerical-optimization-library/src/qr.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/qr.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/qr.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/cholesky.cpp.o -c /content/study-06-math/numerical-optimization-library/src/cholesky.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/cholesky.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/cholesky.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/cg.cpp.o -c /content/study-06-math/numerical-optimization-library/src/cg.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/cg.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/cg.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/advanced.cpp.o -c /content/study-06-math/numerical-optimization-library/src/advanced.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/advanced.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/advanced.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -fPIC -o CMakeFiles/numerical_core.dir/src/optimization.cpp.o -c /content/study-06-math/numerical-optimization-library/src/optimization.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/src/optimization.cpp",
+      "output": "CMakeFiles/numerical_core.dir/src/optimization.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++  -I/content/study-06-math/numerical-optimization-library/include -O3 -DNDEBUG -std=gnu++20 -o CMakeFiles/numerical_core_tests.dir/tests/test_core.cpp.o -c /content/study-06-math/numerical-optimization-library/tests/test_core.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/tests/test_core.cpp",
+      "output": "CMakeFiles/numerical_core_tests.dir/tests/test_core.cpp.o"
+    },
+    {
+      "directory": "/content/study-06-math/numerical-optimization-library/build",
+      "command": "/usr/bin/c++ -Dnumerical_core_python_EXPORTS -I/content/study-06-math/numerical-optimization-library/include -isystem /usr/include/python3.13 -isystem /usr/local/lib/python3.13/dist-packages/pybind11/include -O3 -DNDEBUG -std=gnu++20 -fPIC -fvisibility=hidden -flto -fno-fat-lto-objects -o CMakeFiles/numerical_core_python.dir/bindings/python.cpp.o -c /content/study-06-math/numerical-optimization-library/bindings/python.cpp",
+      "file": "/content/study-06-math/numerical-optimization-library/bindings/python.cpp",
+      "output": "CMakeFiles/numerical_core_python.dir/bindings/python.cpp.o"
+    }
+  ],
+  "fixture_sha256": "23b359d0660433cec60745cb1e82e28bdbe6e76cacbe2ce25b7f5957d1a5d7dd",
+  "cross_check": "AArch64 under QEMU; functional only",
+  "end": "2026-12-13T23:54:28.297227+00:00",
+  "wall_s": 116.96123192499999,
+  "child_high_water_kib_cumulative": 344476,
+  "outputs": {
+    "REPORT.md": "0ba862ef099aa18a8adf996083d4e48e6f756925568c69268cc6bbc94db38f5d",
+    "backend_trials.csv": "6c112b4611cd5c23faecfcae377ca4ca0ebacc4b28bf63b7b3afad5cb953a16d",
+    "backends.csv": "dbe35eb78a74a52a9b0c5c8645e60b3ff22e6be25d778247a2ea42fe7a016b89",
+    "backends.png": "743e48e9b80181f7ccd23022352ddc33c08be124681fd5e4ec74ee46a87c717d",
+    "budget_sensitivity.csv": "7714ccf6c8cc1117333617ae0c90ab131cfdcda4bea9be51c780217afb54b501",
+    "cg.json": "167206637e0b4bafaaf4f4509860acc4fd51f74eb40a57c0cc8350519c74f240",
+    "eigen.csv": "45c1f049d585cc1fb551e2d008f0449353aeb0734f0effd8a4f76f3ee38b39b2",
+    "gemm.csv": "dc7f46461b6dfb21b2991001c561aa3a2cd43631fe6fc37481017ec6ac9ba197",
+    "gradients.csv": "7de5e63f7758b1b988c24a65ddb6c38a1776dd4c435a09ec59ae932c934c4c07",
+    "input_provenance.json": "4a3450ce23440860f50ed66fa50946b00cd37b2012108c5f1e612929253b28ba",
+    "least_squares.csv": "7fdc9a36af56bb8198854603bcb0492dd3f0112938d007abe38d0c28a64c9485",
+    "linear.csv": "c3de26c488aa40208f3528772a71a4db0debb07e67c33d036e8cd7f6a4960a20",
+    "optimization.csv": "d48784dca2ca92e16da7f44c64d4a9da9f93342060f7dc61a046d2931dcaeb54",
+    "r_comparison.json": "97e0befe6cccb2a193c550e348dfdbc5243dcf61371249ddf78cd1385ec92a95",
+    "run.log": "3bdf563fd180d41287ff2f9bdfb35fae74930ccf50ce90ffc7dc6b040e19463d",
+    "split.json": "ce0b958e72046dac38e933b0dba22928016665855cc51f5e63e8108998ea502c",
+    "stability.png": "6d6395eeaa46676d1cc5b7fce6158821384a3fa544b5a996e4f2263a56ed0969",
+    "threadpools.json": "2d8c484adf5804f8180cd125cabf7fbe95567c3260482bce5f482ac631f4907e",
+    "timings.csv": "43efee996125cbe8f6ca40e992f007e956966f054fb6f6a0f94498056c1f0df8"
+  }
+}

@@ -1,0 +1,41 @@
+name: check
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build, test, and run numerical study
+        run: |
+          python -m pip install pybind11==2.13.6 numpy scipy scikit-learn matplotlib threadpoolctl
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure --no-tests=error
+          PYTHONPATH=build python experiments/study.py
+          PYTHONPATH=build python experiments/advanced.py
+      - name: Exercise installed wheel
+        run: |
+          python -m pip install --no-deps .
+          python -I -c 'import numerical_core; assert hasattr(numerical_core, "gemm")'
+      - name: Address and undefined behavior checks
+        if: runner.os == 'Linux'
+        run: |
+          cmake -S . -B san -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie' -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+          cmake --build san --parallel 2
+          UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir san --no-tests=error --output-on-failure

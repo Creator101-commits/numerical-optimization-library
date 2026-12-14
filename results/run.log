@@ -1,0 +1,174 @@
+$ /usr/bin/python3 -m pip install -q pybind11==2.13.6
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -Dpybind11_DIR=/usr/local/lib/python3.13/dist-packages/pybind11/share/cmake/pybind11 -DPYTHON_EXECUTABLE=/usr/bin/python3
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Python: /usr/local/bin/python (found suitable version "3.13.18", minimum required is "3.7") found components: Interpreter Development.Module Development.Embed
+-- Performing Test HAS_FLTO
+-- Performing Test HAS_FLTO - Success
+-- Found pybind11: /usr/local/lib/python3.13/dist-packages/pybind11/include (found version "2.13.6")
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+-- Build files have been written to: /content/study-06-math/numerical-optimization-library/build
+$ cmake --build build --parallel 2
+[ 16%] Building CXX object CMakeFiles/numerical_core.dir/src/matrix.cpp.o
+[ 16%] Building CXX object CMakeFiles/numerical_core.dir/src/lu.cpp.o
+[ 25%] Building CXX object CMakeFiles/numerical_core.dir/src/qr.cpp.o
+/usr/include/c++/13/bits/stl_vector.h:100:4: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:108:17: optimized: basic block part vectorized using 16 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:108:17: optimized: basic block part vectorized using 16 byte vectors
+/content/study-06-math/numerical-optimization-library/src/matrix.cpp:192:42: optimized: loop vectorized using 16 byte vectors
+/content/study-06-math/numerical-optimization-library/src/matrix.cpp:192:42: optimized:  loop versioned for vectorization because of possible aliasing
+/content/study-06-math/numerical-optimization-library/src/matrix.cpp:121:29: optimized: loop vectorized using 16 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:100:4: optimized: basic block part vectorized using 16 byte vectors
+[ 33%] Building CXX object CMakeFiles/numerical_core.dir/src/cholesky.cpp.o
+[ 41%] Building CXX object CMakeFiles/numerical_core.dir/src/cg.cpp.o
+[ 50%] Building CXX object CMakeFiles/numerical_core.dir/src/advanced.cpp.o
+[ 58%] Building CXX object CMakeFiles/numerical_core.dir/src/optimization.cpp.o
+[ 66%] Linking CXX static library libnumerical_core.a
+[ 66%] Built target numerical_core
+[ 83%] Building CXX object CMakeFiles/numerical_core_tests.dir/tests/test_core.cpp.o
+[ 83%] Building CXX object CMakeFiles/numerical_core_python.dir/bindings/python.cpp.o
+[ 91%] Linking CXX executable numerical_core_tests
+[ 91%] Built target numerical_core_tests
+[100%] Linking CXX shared module numerical_core.cpython-313-x86_64-linux-gnu.so
+lto-wrapper: warning: using serial compilation of 3 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+[100%] Built target numerical_core_python
+$ ctest --test-dir build --output-on-failure --no-tests=error
+Internal ctest changing into directory: /content/study-06-math/numerical-optimization-library/build
+Test project /content/study-06-math/numerical-optimization-library/build
+    Start 1: numerical_core_tests
+1/1 Test #1: numerical_core_tests .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+$ cmake --install build --prefix /content/study-06-math/numerical-optimization-library/prefix
+-- Install configuration: "Release"
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/./numerical_core.cpython-313-x86_64-linux-gnu.so
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/lib/libnumerical_core.a
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core/factorization.hpp
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core/solvers.hpp
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core/matrix.hpp
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core/advanced.hpp
+-- Installing: /content/study-06-math/numerical-optimization-library/prefix/include/numerical_core/optimization.hpp
+$ /usr/bin/python3 -m pip wheel --no-deps -w dist .
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: numerical-optimization-library
+  Building wheel for numerical-optimization-library (pyproject.toml): started
+  Building wheel for numerical-optimization-library (pyproject.toml): finished with status 'done'
+  Created wheel for numerical-optimization-library: filename=numerical_optimization_library-0.1.0-cp313-cp313-linux_x86_64.whl size=121708 sha256=27e732d13cee9b5003a6b9af2abfa5fa3aca451530e284dce413fc3d8cb2e234
+  Stored in directory: /tmp/pip-ephem-wheel-cache-j833tznt/wheels/72/cc/68/8b31d69d976eeb3da81196ceb757e8bbb9af4e6b6fc6d4afab
+Successfully built numerical-optimization-library
+$ /usr/bin/python3 -m pip install --no-deps --target wheel-install /content/study-06-math/numerical-optimization-library/dist/numerical_optimization_library-0.1.0-cp313-cp313-linux_x86_64.whl
+Processing ./dist/numerical_optimization_library-0.1.0-cp313-cp313-linux_x86_64.whl
+Installing collected packages: numerical-optimization-library
+Successfully installed numerical-optimization-library-0.1.0
+$ /usr/bin/python3 -I -c import sys; sys.path.insert(0,'wheel-install'); import numerical_core as n; assert n.gemm([[2.]],[[3.]]).item()==6
+$ cmake -S . -B san -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /content/study-06-math/numerical-optimization-library/san
+$ cmake --build san --parallel 2
+[ 10%] Building CXX object CMakeFiles/numerical_core.dir/src/matrix.cpp.o
+[ 20%] Building CXX object CMakeFiles/numerical_core.dir/src/lu.cpp.o
+[ 30%] Building CXX object CMakeFiles/numerical_core.dir/src/qr.cpp.o
+[ 40%] Building CXX object CMakeFiles/numerical_core.dir/src/cholesky.cpp.o
+[ 50%] Building CXX object CMakeFiles/numerical_core.dir/src/cg.cpp.o
+[ 60%] Building CXX object CMakeFiles/numerical_core.dir/src/advanced.cpp.o
+[ 70%] Building CXX object CMakeFiles/numerical_core.dir/src/optimization.cpp.o
+[ 80%] Linking CXX static library libnumerical_core.a
+[ 80%] Built target numerical_core
+[ 90%] Building CXX object CMakeFiles/numerical_core_tests.dir/tests/test_core.cpp.o
+[100%] Linking CXX executable numerical_core_tests
+[100%] Built target numerical_core_tests
+$ ctest --test-dir san --output-on-failure --no-tests=error
+Internal ctest changing into directory: /content/study-06-math/numerical-optimization-library/san
+Test project /content/study-06-math/numerical-optimization-library/san
+    Start 1: numerical_core_tests
+1/1 Test #1: numerical_core_tests .............   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.03 sec
+$ cmake -S . -B tsan -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-fsanitize=thread -fno-omit-frame-pointer -fno-pie -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /content/study-06-math/numerical-optimization-library/tsan
+$ cmake --build tsan --parallel 2
+[ 10%] Building CXX object CMakeFiles/numerical_core.dir/src/matrix.cpp.o
+[ 20%] Building CXX object CMakeFiles/numerical_core.dir/src/lu.cpp.o
+[ 30%] Building CXX object CMakeFiles/numerical_core.dir/src/qr.cpp.o
+[ 40%] Building CXX object CMakeFiles/numerical_core.dir/src/cholesky.cpp.o
+[ 50%] Building CXX object CMakeFiles/numerical_core.dir/src/cg.cpp.o
+[ 60%] Building CXX object CMakeFiles/numerical_core.dir/src/advanced.cpp.o
+[ 70%] Building CXX object CMakeFiles/numerical_core.dir/src/optimization.cpp.o
+[ 80%] Linking CXX static library libnumerical_core.a
+[ 80%] Built target numerical_core
+[ 90%] Building CXX object CMakeFiles/numerical_core_tests.dir/tests/test_core.cpp.o
+[100%] Linking CXX executable numerical_core_tests
+[100%] Built target numerical_core_tests
+$ ctest --test-dir tsan --output-on-failure --no-tests=error
+Internal ctest changing into directory: /content/study-06-math/numerical-optimization-library/tsan
+Test project /content/study-06-math/numerical-optimization-library/tsan
+    Start 1: numerical_core_tests
+1/1 Test #1: numerical_core_tests .............   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.03 sec
+$ /usr/bin/python3 experiments/study.py /content/study-06-math/numerical_fixture.json
+$ /usr/bin/python3 experiments/advanced.py /content/study-06-math/numerical_fixture.json
+$ aarch64-linux-gnu-g++ --version
+aarch64-linux-gnu-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+$ qemu-aarch64 --version
+qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+$ aarch64-linux-gnu-g++ -std=c++20 -O2 -pthread -Iinclude src/advanced.cpp src/cg.cpp src/cholesky.cpp src/lu.cpp src/matrix.cpp src/optimization.cpp src/qr.cpp tests/test_core.cpp -o arm-check
+$ qemu-aarch64 -L /usr/aarch64-linux-gnu ./arm-check
+numerical_core checks passed
