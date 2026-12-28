@@ -1,29 +1,27 @@
 # Numerical Optimization Library
 
-C++20 dense linear algebra with Python bindings, six optimizers and threaded matrix multiplication. The kernels select AVX2, NEON or scalar code at runtime.
+A C++20 math library with Python bindings for solving linear equations, finding best-fit parameters with six optimizers, and speeding up matrix multiplication.
+
+At runtime, it automatically picks the fastest CPU instructions available (AVX2 on Intel/AMD, NEON on Apple Silicon/ARM, or plain scalar code).
+
+![Matrix speed, solver accuracy, and backend comparison](image.png)
 
 ## Benchmarks
 
-[Matrix multiplication](results/backends.csv) on a Colab CPU: 256 by 256 float64 matrices, 15 warm rounds, one thread. Timings include Python conversion and output allocation.
+[Matrix multiplication](results/backends.csv) on a Colab CPU using 256 x 256 float64 matrices (15 warm runs, 1 thread, including Python conversion):
 
-| Implementation | Median | 95th percentile |
+| Version | Median time | 95th percentile |
 | :--- | ---: | ---: |
-| Scalar C++ | 37.044 ms | 39.867 ms |
-| AVX2 | 12.929 ms | 15.064 ms |
+| Plain C++ (scalar) | 37.044 ms | 39.867 ms |
+| C++ with AVX2 | 12.929 ms | 15.064 ms |
 | NumPy | **2.368 ms** | **2.430 ms** |
 
-AVX2 was **2.9x faster** than scalar C++, but NumPy was still faster. [Householder QR](results/r_comparison.json) matched R's coefficients within `8.88e-16`. L-BFGS matched SciPy's held-out log loss of `0.1028845`, though [8 of 24 optimizer runs](results/optimization.csv) hit their iteration or evaluation limits.
+- **Speed vs NumPy:** Hand-written AVX2 code was **2.9x faster** than plain C++, while NumPy (backed by heavily tuned BLAS) was still faster.
+- **Math accuracy:** Householder QR matched R's answers within `8.88e-16` ([check](results/r_comparison.json)). L-BFGS matched SciPy's test log loss of `0.1028845` on the breast-cancer dataset, while [8 of 24](results/optimization.csv) harder optimizer runs stopped early at their step limit (kept in the results, not hidden).
 
-<details>
-<summary>View throughput, numerical error and backend comparisons</summary>
+## Run it
 
-![Matrix throughput, solver error by condition number and kernel timings](image.png)
-
-</details>
-
-## Quick start
-
-Use Python 3.10+ and a C++20 standard library with `std::jthread`.
+Requires Python 3.10+ and a C++20 compiler with `std::jthread`.
 
 ```sh
 python -m pip install .
@@ -36,8 +34,6 @@ print(nc.simd_backend(), nc.gemm(A, A))
 PY
 ```
 
-[Full report](results/REPORT.md) | [Build and test commands](.github/workflows/check.yml) | [Run manifest](results/run_manifest.json)
+[Full report](results/REPORT.md) | [Build and test workflow](.github/workflows/check.yml) | [Run manifest](results/run_manifest.json)
 
-Logistic benchmark: [Wisconsin Diagnostic Breast Cancer](https://doi.org/10.24432/C5DW2B), Wolberg, Street and Mangasarian (UCI, CC BY 4.0).
-
-Implementation and experiments were AI-assisted.
+Logistic benchmark data: [Wisconsin Diagnostic Breast Cancer](https://doi.org/10.24432/C5DW2B) (UCI, CC BY 4.0). Implementation and experiments were AI-assisted.
